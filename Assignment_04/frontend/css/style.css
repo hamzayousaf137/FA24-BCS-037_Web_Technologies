@@ -1,0 +1,34 @@
+body {
+  background-color: lightgray;
+}
+
+footer a {
+  color: white;
+}
+
+.price {
+  color: red;
+}
+
+.quantity-box {
+  width: 80px;
+}
+
+/* all product images get the same height on the home page */
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+
+/* small picture in the cart table */
+.cart-image {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+}
+
+/* white box behind the cart table and the checkout form */
+.white-box {
+  background-color: white;
+  padding: 20px;
+}

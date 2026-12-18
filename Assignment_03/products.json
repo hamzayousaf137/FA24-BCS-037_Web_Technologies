@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "name": "Headphones",
+    "price": 2500,
+    "image": "images/Black_headphones.jpg",
+    "description": "Comfortable wireless headphones with clear sound and long battery life."
+  },
+  {
+    "id": 2,
+    "name": "Smart Watch",
+    "price": 6000,
+    "image": "images/Smartwatch.jpg",
+    "description": "Smart watch with step counter, heart rate monitor and phone notifications."
+  },
+  {
+    "id": 3,
+    "name": "Backpack",
+    "price": 3200,
+    "image": "images/Laptop_backpack.jpg",
+    "description": "Strong laptop backpack with padded straps and extra pockets."
+  },
+  {
+    "id": 4,
+    "name": "Sneakers",
+    "price": 4500,
+    "image": "images/Sneakers.jpg",
+    "description": "Light and comfortable sneakers for walking and daily use."
+  },
+  {
+    "id": 5,
+    "name": "Sunglasses",
+    "price": 1800,
+    "image": "images/Sunglasses.jpg",
+    "description": "Stylish sunglasses with UV protection."
+  },
+  {
+    "id": 6,
+    "name": "Water Bottle",
+    "price": 900,
+    "image": "images/Water_bottle.jpg",
+    "description": "Steel water bottle that keeps drinks cold for 12 hours."
+  },
+  {
+    "id": 7,
+    "name": "Keyboard",
+    "price": 3800,
+    "image": "images/Keyboard.jpg",
+    "description": "Full size keyboard with quiet keys."
+  },
+  {
+    "id": 8,
+    "name": "Mouse",
+    "price": 1200,
+    "image": "images/Wireless_mouse.jpg",
+    "description": "Wireless mouse with a smooth sensor and long battery life."
+  }
+]
