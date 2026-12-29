@@ -29,3 +29,14 @@
     </nav>
   </header>
 
+  <% if (locals.flash) { %>
+  <div class="container mt-3">
+    <% flash.success.forEach(msg => { %>
+      <div class="alert alert-success"><%= msg %></div>
+    <% }) %>
+    <% flash.error.forEach(msg => { %>
+      <div class="alert alert-danger"><%= msg %></div>
+    <% }) %>
+  </div>
+  <% } %>
+
