@@ -1,8 +1,36 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const Product = require('../models/Product');
-const { Q } = require('../config');
+const { Q, T, SHIPPING } = require('../config');
 const router = express.Router();
+
+// GET /cart
+router.get('/', async (req, res) => {
+  const cart = req.session.cart || [];
+
+  // One query for all products in the cart
+  const products = await Product.find({ _id: { $in: cart.map((i) => i.productId) } });
+
+  // Join each cart entry with its product and work out the line total
+  const items = cart
+    .map((i) => {
+      const product = products.find((p) => p.id === i.productId);
+      return product && { product, qty: i.qty, lineTotal: product.price * i.qty };
+    })
+    .filter(Boolean);
+
+  const subtotal = items.reduce((sum, item) => sum + item.lineTotal, 0);
+  const shipping = subtotal >= T ? 0 : SHIPPING;
+
+  res.render('cart', {
+    title: 'Cart',
+    items,
+    subtotal,
+    shipping,
+    total: subtotal + shipping,
+    remaining: T - subtotal, // amount still needed for free shipping
+  });
+});
 
 // POST /cart/add/:id
 router.post('/add/:id', async (req, res) => {
