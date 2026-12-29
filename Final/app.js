@@ -5,6 +5,7 @@ const mongoose = require('mongoose');
 const session = require('express-session');
 const flash = require('connect-flash');
 const setLocals = require('./middleware/locals');
+const requestLogger = require('./middleware/requestLogger');
 const cartRoutes = require('./routes/cart');
 const shopRoutes = require('./routes/shop');
 const productRoutes = require('./routes/products');
@@ -15,6 +16,9 @@ const PORT = process.env.PORT || 3000;
 // EJS is the template engine; templates live in views/
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
+
+// First in line, so that every request is logged
+app.use(requestLogger);
 
 // CSS, JS and images are served directly from public/
 app.use(express.static(path.join(__dirname, 'public')));

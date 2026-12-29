@@ -15,6 +15,8 @@ router.get('/', async (req, res) => {
   const stillExists = cart.filter((i) => products.some((p) => p.id === i.productId));
   if (stillExists.length < cart.length) {
     req.session.cart = stillExists;
+    // the badge was counted before the item was dropped, so count again
+    res.locals.cartCount = stillExists.reduce((sum, i) => sum + i.qty, 0);
     // res.locals, so that the message shows on this page, not the next one
     res.locals.flash.error.push('A product is no longer available and was removed from your cart');
   }
